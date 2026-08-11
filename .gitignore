@@ -1,0 +1,13 @@
+# Local shim that lets the Node-side tools resolve the bare "three" specifier
+# the browser gets from the import map. Recreate with tools/setup.sh
+node_modules/
+
+# Claude Code session state
+.claude/
+
+# Headless capture output
+*.png.tmp
+/scan/
+/shots/
+
+.DS_Store
