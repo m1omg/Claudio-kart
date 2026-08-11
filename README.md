@@ -106,13 +106,14 @@ or key.
 
 ## Performance
 
-The target is a solid 30 fps on a 2017 MacBook Air (Intel HD 6000), and it has
-a lot of headroom for that: a full race is roughly **80 draw calls and 62k
-triangles**.
+The target is a solid 30 fps on a 2017 MacBook Air (Intel HD 6000). A full race
+is **68-125 draw calls and 63-71k triangles** depending on the circuit.
 
 - **Quality tiers** (`Settings → Graphics quality`) — `auto` sniffs the GPU
-  string and core count; known-weak integrated parts land on `low`, which turns
-  off shadows and bloom, halves scenery density and renders at 0.72× scale.
+  string and core count; known-weak integrated parts land on `low`, which drops
+  bloom, halves scenery density, renders at 0.72x scale, and restricts shadow
+  casting to the karts alone. Shadows are never fully disabled: a vehicle with
+  no shadow reads as hovering however exactly its wheels touch.
 - **Adaptive resolution** — the renderer measures the median frame time over a
   45-frame window and walks the internal render scale between 0.5× and the tier
   cap to hold the target frame rate. Nothing else in the frame changes, so the

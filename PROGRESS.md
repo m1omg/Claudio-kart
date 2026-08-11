@@ -195,6 +195,17 @@ Difficulty ladder, best lap on Cupertino Ring (3047 m), after all three:
 Casual  ~113 s    Standard ~104 s    Expert ~99 s    Championship ~98 s
 ```
 
+**Also fixed: terrain sheeting across the track.** The scenery skirt extended a
+fixed 195 m from the centreline, but these circuits pass within 31 m of
+themselves (Silicon Valley) — so one leg's terrain rendered as a wall of
+lattice flying over another leg's road. The skirt now measures the circuit's
+own clearance at build time and stops short of the halfway line.
+
+Draw calls 68-125 depending on circuit, 63-71k triangles.
+
+Published to <https://m1omg.github.io/Claudio-kart/> and verified by running
+the live build headlessly, not just by checking that it returns 200.
+
 ## Next up (rough priority)
 
 1. **Feel**: the grip limit is a real handling change and needs a human to
